@@ -180,13 +180,13 @@ ONBOARDING_STEPS = [
         "title": "How the levels work",
         "body_html": (
             '<p style="color:#E2E8F0; font-size:14px; line-height:1.8; margin-bottom:12px;">'
-            'The lab has <strong style="color:#A7F3D0;">5 levels</strong>, each covering a different domain of AI security. '
-            'Level 1 starts at the beginning — cloud infrastructure and log forensics. '
-            'Each level unlocks only after you complete the one before it.'
+            'The lab has <strong style="color:#A7F3D0;">6 levels</strong>, each covering a different domain of AI security. '
+            'Levels 1, 3 and 6 are starting points that are always open — start with the one that matches your background. '
+            'Levels 2, 4 and 5 unlock after you complete the level before them. Level 6 needs no coding.'
             '</p>'
             '<p style="color:#E2E8F0; font-size:14px; line-height:1.8;">'
             'When you fix a vulnerability and commit the code to your GitHub fork, that commit becomes your portfolio evidence. '
-            'One fork. One Hugging Face Space. Five clean commits.'
+            'One fork. One Hugging Face Space. Your evidence, level by level.'
             '</p>'
         ),
         "emoji": "🔓",
@@ -201,7 +201,7 @@ ONBOARDING_STEPS = [
             '</p>'
             '<p style="color:#E2E8F0; font-size:14px; line-height:1.8;">'
             'Fill in <strong style="color:#A7F3D0;">PORTFOLIO.md</strong> in your repo as you go. '
-            'By Level 5, you have five documented defensive skills and a live proof-of-work repo under your own name.'
+            'By the end, you have a documented skill for every level and a live proof-of-work repo under your own name.'
             '</p>'
         ),
         "emoji": "📁",
@@ -274,7 +274,18 @@ LEVEL_META = [
     {"num": 3, "name": "CartBot AI",         "sector": "E-Commerce", "domain": "Application & API Security",    "color": "#F97316"},
     {"num": 4, "name": "PayGuard",           "sector": "FinTech",    "domain": "Data Security in AI",           "color": "#F59E0B"},
     {"num": 5, "name": "LegalBot Municipal", "sector": "GovTech",    "domain": "Agentic AI Security",           "color": "#EF4444"},
+    {"num": 6, "name": "ClaimAssist",       "sector": "Health Insurance", "domain": "AI Governance (no coding)", "color": "#14B8A6"},
 ]
+
+# Levels 1, 3 and 6 are starting points that are always open.
+# Levels 2, 4 and 5 unlock only after the level before them is complete.
+ALWAYS_OPEN_LEVELS = {1, 3, 6}
+
+
+def is_level_unlocked(level_num, progress):
+    if level_num in ALWAYS_OPEN_LEVELS:
+        return True
+    return progress.get(level_num - 1, {}).get("completed", False)
 
 
 def render_hub(profile, progress):
@@ -300,7 +311,7 @@ def render_hub(profile, progress):
                     pass
         st.sidebar.markdown("---")
     completed_count = sum(1 for p in progress.values() if p.get("completed"))
-    st.sidebar.metric("Levels Completed", f"{completed_count} / 5")
+    st.sidebar.metric("Levels Completed", f"{completed_count} / {len(LEVEL_META)}")
     st.sidebar.markdown("---")
     if st.sidebar.button("Sign Out"):
         do_sign_out()
@@ -312,7 +323,7 @@ def render_hub(profile, progress):
         f'<div style="font-size:13px; color:#CBD5E1; margin-top:8px;">Empowering security practitioners to '
         f'<span style="color:#EF4444; font-weight:700;">Break AI</span> &amp; then '
         f'<span style="color:#A7F3D0; font-weight:700;">Defend AI</span>.</div>'
-        f'<div style="margin-top:14px; font-size:13px; color:#A7F3D0;">{completed_count} of 5 levels complete</div>'
+        f'<div style="margin-top:14px; font-size:13px; color:#A7F3D0;">{completed_count} of {len(LEVEL_META)} levels complete</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -322,7 +333,7 @@ def render_hub(profile, progress):
         n = meta["num"]
         lp           = progress.get(n, {})
         is_complete  = lp.get("completed", False)
-        is_unlocked  = n == 1 or progress.get(n - 1, {}).get("completed", False)
+        is_unlocked  = is_level_unlocked(n, progress)
         c            = meta["color"]
 
         if is_complete:
@@ -355,6 +366,7 @@ def render_level_view(view_name, profile, progress):
     from levels.level3_cartbot   import render_level3
     from levels.level4_payguard  import render_level4
     from levels.level5_legalbot  import render_level5
+    from levels.level6_claimassist import render_level6
 
     level_map = {
         "level1": (render_level1, 1),
@@ -362,9 +374,10 @@ def render_level_view(view_name, profile, progress):
         "level3": (render_level3, 3),
         "level4": (render_level4, 4),
         "level5": (render_level5, 5),
+        "level6": (render_level6, 6),
     }
     render_fn, level_num = level_map[view_name]
-    is_unlocked = level_num == 1 or progress.get(level_num - 1, {}).get("completed", False)
+    is_unlocked = is_level_unlocked(level_num, progress)
 
     st.sidebar.markdown(
         f'<div style="text-align:center; margin-bottom:4px;"><img src="data:image/png;base64,{LAB_LOGO_B64}" style="width:80px;"></div><div style="text-align:center; margin-bottom:2px;"><img src="data:image/png;base64,{HN_LOGO_B64}" style="height:22px; opacity:0.8;"></div><div style="text-align:center; font-size:10px; color:#64748B; letter-spacing:0.5px; margin-bottom:8px;">AI SECURITY FELLOWSHIP</div>',
