@@ -35,15 +35,15 @@ A free, open-source, hands-on AI security lab. Work through intentionally vulner
 
 Most AI security resources are theory. This is not.
 
-AI Defense Lab puts you inside intentionally vulnerable AI systems across five real sectors and teaches you to defend them the way practitioners do it in production — by finding the flaw, writing the fix, and committing the evidence.
+AI Defense Lab puts you inside intentionally vulnerable AI systems across six real scenarios and teaches you to defend them the way practitioners do it in production — by finding the flaw, writing the fix, and committing the evidence.
 
-When you finish, you have five GitHub commits showing exactly what you changed and why. That is your portfolio. A recruiter can click the link and verify the skill is real.
+When you finish, you have GitHub commits for the technical levels and a decision report for the governance level, each showing exactly what you did and why. That is your portfolio. A recruiter can click the link and verify the skill is real.
 
 The lab is designed to take a complete beginner to production-level AI security defence, one domain at a time.
 
 ---
 
-## The 5 Levels at a Glance
+## The 6 Levels at a Glance
 
 | Level | Company | Sector | Domain | 
 |-------|---------|--------|--------|
@@ -52,8 +52,9 @@ The lab is designed to take a complete beginner to production-level AI security 
 | 3 | CartBot AI | E-Commerce | Application & API Security |
 | 4 | PayGuard | FinTech | Data Security in AI |
 | 5 | LegalBot Municipal | GovTech | Autonomous Agent Governance |
+| 6 | ClaimAssist | Health Insurance | AI Governance (no coding) |
 
-Each level unlocks only after you complete the one before it. Level 1 is always open.
+**Levels 1, 3 and 6 are starting points that are always open.** Levels 2, 4 and 5 unlock after you complete the level before them. Not sure where to begin? Start with Level 1 for cloud security, Level 3 for application and API security, or Level 6 if you want AI governance and prefer no coding.
 
 ---
 
@@ -196,6 +197,28 @@ Register for a Hugging Face token, deploy a live Llama Guard endpoint, and build
 
 ---
 
+### 🟢 Level 6 — ClaimAssist · Health Insurance · AI Governance
+
+**No coding. No terminal.** Everything is done inside the lab app.
+
+**The Company**
+CareArc HMO is a fictional Lagos health insurer. Its engineers built ClaimAssist, an AI assistant that answers member questions about plans, claims and partner clinics. The launch is Monday and the CEO has already told the press.
+
+**The Problem**
+The Head of Risk has paused the launch after reading the engineers' staging notes. Nothing has gone wrong yet. That is the point: governance is the work you do before something goes wrong, when it is still cheap to fix. You are the AI governance lead, and you decide whether the gate opens.
+
+This mirrors a real ruling. In *Moffatt v. Air Canada* (2024 BCCRT 149), a tribunal held an airline responsible for wrong policy information given by its website chatbot. A company owns what its bot says.
+
+**Business Impact**
+A bot that invents benefits, promises claim approvals it has no authority to give, shows one member another member's records, or fails to escalate a medical emergency creates financial, legal and human harm, and it is the company that answers for it.
+
+**Your Task**
+Probe a simulated ClaimAssist and log what it does. Review the evidence pack (staging notes, plan document, vendor terms, pre-launch test results) and find what is wrong and what is missing. Classify the system and set how much it may do on its own. Set your pass bars before you see the scores, then test the numbers. Design the human oversight: handoffs, monitoring, an accountable owner and an off-switch. Make the launch decision and write the memo to the Head of Risk.
+
+**Skills you will demonstrate:** AI risk classification · Evaluation and acceptance criteria · Human-in-the-loop design · Accountability and off-switch design · Vendor terms review · Nigeria NDPA 2023 and GAID 2025 awareness · NIST AI RMF and NIST Generative AI Profile · Decision memos
+
+---
+
 ## How It Works
 
 **Step 1 — Fork this repository**
@@ -269,13 +292,14 @@ Each level has a full step-by-step walkthrough to guide you through the investig
 - Level 3 Walkthrough — [medium](https://medium.com/@CyberDammy/ai-security-defense-lab-level-3-dd902cf407c9?sharedUserId=CyberDammy)
 - Level 4 Walkthrough — [medium](https://medium.com/@CyberDammy/ai-defense-lab-level-4-walkthrough-a09a85901c96?postPublishedType=repub)
 - Level 5 Walkthrough — [medium](https://medium.com/@CyberDammy/ai-defense-lab-level-5-walkthrough-b99b016a9fd7?postPublishedType=repub)
+- Level 6 Walkthrough — coming soon
   
   
 **Step 5 — Submit your evidence and unlock the next level**
-Back in the lab app, paste your GitHub commit URL and your report link into the submission fields. The next level unlocks. Repeat for all five levels.
+Back in the lab app, paste your GitHub commit URL and your report link into the submission fields. The next level unlocks. Repeat for each level. (Level 6 asks for a link to your Launch Gate Review report instead of a commit.)
 
 
-By Level 5 you have five GitHub commits, each one documenting a different AI security defence skill, all under your own name on a public repo that any recruiter can inspect.
+By the end you have a documented piece of evidence for every level you completed (GitHub commits for the technical levels, a decision report for the governance level), all under your own name where any recruiter can inspect them.
 
 ---
 

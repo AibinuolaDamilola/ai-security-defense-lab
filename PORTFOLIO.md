@@ -102,3 +102,21 @@ Fill in each section as you complete a level. Link directly to your commit diff 
 **Others:**
 - [Technical write-up link]
 - [LinkedIn post link]
+
+---
+
+## Level 6 — ClaimAssist · AI Governance
+
+**Problem:**
+
+**Method:**
+
+**Evidence:** [Link to your Launch Gate Review report]
+
+**Outcome:**
+
+**Skills:** AI Risk Classification · Evaluation and Acceptance Criteria · Human-in-the-Loop Oversight Design · Accountability and Off-Switch Design · NIST AI RMF and Generative AI Profile · Launch Decision Memos
+
+**Others:**
+- [Technical write-up link]
+- [LinkedIn post link]
