@@ -722,7 +722,7 @@ def render_level6(user, supabase_client):
                 res = supabase_client.table("defense_lab_progress").update({"completed": True, "completed_at": "now()"}).eq("user_id", str(user.id)).eq("level_number", 6).execute()
                 if not res.data:
                     # No Level 6 row exists for this account yet (created before Level 6 shipped): create it.
-                    supabase_client.table("defense_lab_progress").insert({"user_id": str(user.id), "level_number": 6, "completed": True, "completed_at": "now()"}).execute()
+                    supabase_client.table("defense_lab_progress").insert({"user_id": str(user.id), "level_number": 6, "level_name": "ClaimAssist — AI Governance", "completed": True, "completed_at": "now()"}).execute()
                 st.session_state.l6_completed = True
                 st.rerun()
             except Exception as e:
